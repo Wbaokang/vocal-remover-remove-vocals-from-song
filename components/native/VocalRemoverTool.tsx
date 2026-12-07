@@ -86,6 +86,8 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
   const stageFloorRef = useRef(0);
   const resultsRef = useRef<SongResult[]>([]);
   resultsRef.current = results;
+  const filesRef = useRef<PickedFile[]>([]);
+  filesRef.current = files;
   // The funnel's bookkeeping (owner-accounts.md): one attempt per page load —
   // task_start once then retries, task_complete and task_error once each, and
   // the finished job kept pending until the visitor's next action reports it
@@ -161,7 +163,12 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
   const addFiles = (list: FileList | File[]) => {
     const next: PickedFile[] = [];
     const rejected: SongError[] = [];
+    // Some drivers dispatch both "input" and "change"; React's file-input
+    // onChange answers both, which would adopt the same File twice. Skip any
+    // file already adopted (identity), so each picked file runs exactly once.
+    const known = new Set(filesRef.current.map((f) => f.file));
     for (const file of Array.from(list)) {
+      if (known.has(file)) continue;
       if (file.size > MAX_BYTES) {
         rejected.push({ id: newId(), name: file.name, message: ui.tooLarge, blocker: "file_too_large" });
       } else {
@@ -174,6 +181,45 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
     }
     if (rejected.length) setErrors((prev) => [...prev, ...rejected]);
     setPhase((prev) => (prev === "error" || prev === "success" ? "idle" : prev));
+  };
+
+  // Adopt files that were set on the input element while React was not
+  // listening (e.g. a driver bound a FileList before hydration, or the
+  // change event otherwise never reached onChange). The FileList itself
+  // persists on the element even when the event was lost.
+  const syncFromDomInput = (): PickedFile[] => {
+    const input = inputRef.current;
+    if (input && input.files && input.files.length > 0) {
+      const known = new Set(filesRef.current.map((f) => f.file));
+      const fresh: PickedFile[] = [];
+      for (const file of Array.from(input.files)) {
+        if (!known.has(file)) fresh.push({ id: newId(), file });
+      }
+      if (fresh.length) {
+        filesVersionRef.current += 1;
+        const next = [...filesRef.current, ...fresh];
+        filesRef.current = next;
+        setFiles(next);
+        setPhase((prev) => (prev === "error" || prev === "success" ? "idle" : prev));
+      }
+    }
+    return filesRef.current;
+  };
+
+  // Once hydrated, recover any files already sitting on the input. A file on
+  // the input at mount can only come from a binding that happened before
+  // hydration (a visitor's picks always come after), so the run the binding
+  // was aiming at never got its click: complete it here.
+  useEffect(() => {
+    const adopted = syncFromDomInput();
+    if (adopted.length) void start(adopted);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleNotReadyClick = () => {
+    const synced = syncFromDomInput();
+    if (synced.length) void start(synced);
+    else inputRef.current?.click();
   };
 
   const removeFile = (id: string) => setFiles((prev) => prev.filter((f) => f.id !== id));
@@ -193,8 +239,9 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
     }
   };
 
-  const start = async () => {
-    if (!files.length || phase === "working") return;
+  const start = async (override?: PickedFile[]) => {
+    const list = override && override.length ? override : files;
+    if (!list.length || phase === "working") return;
     const attempt = attemptRef.current;
     attempt.starts += 1;
     attempt.startMs = Date.now();
@@ -258,7 +305,7 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
       }
     };
 
-    const count = files.length;
+    const count = list.length;
     const resultsByIndex: (SongResult | null)[] = Array.from({ length: count }, () => null);
     const errorsByIndex: (SongError | null)[] = Array.from({ length: count }, () => null);
     const songFrac: number[] = Array.from({ length: count }, () => 0);
@@ -274,11 +321,11 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
     };
     const publishResults = () => setResults(resultsByIndex.filter((r): r is SongResult => r !== null));
 
-    const fmt = files.map(({ file }) => fileExt(file.name)).join("+");
+    const fmt = list.map(({ file }) => fileExt(file.name)).join("+");
     let longestSeconds = 0;
     try {
       const runSong = async (i: number): Promise<void> => {
-        const { file } = files[i];
+        const { file } = list[i];
         enterStage("decode");
         let decoded;
         try {
@@ -349,7 +396,7 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
       // batch's wall time is its longest song, and each result lands as soon
       // as that song finishes.
       setStage("decode");
-      await Promise.all(files.map((_, i) => runSong(i)));
+      await Promise.all(list.map((_, i) => runSong(i)));
       bump(1);
       const done = resultsByIndex.filter((r): r is SongResult => r !== null);
       const failed = errorsByIndex.filter((e): e is SongError => e !== null);
@@ -381,7 +428,12 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
           trackEvent("task_error", { attempt_id: pageAttemptId(), reason: "provider_error" });
         }
         attempt.pending = { outcome: "error", reason: "provider_error", ms: Date.now() - attempt.startMs, durS: Math.round(longestSeconds), fmt };
-        setErrors(errorsByIndex.filter((e): e is SongError => e !== null));
+        const recorded = errorsByIndex.filter((e): e is SongError => e !== null);
+        setErrors(
+          recorded.length
+            ? recorded
+            : [{ id: newId(), name: "", message: ui.separationFailed, blocker: "provider_error" }],
+        );
         publishResults();
         setPhase("error");
       }
@@ -462,7 +514,7 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
 
       {phase === "idle" && files.length > 0 && (
         <div className="vocal-actions">
-          <button type="button" className="btn btn-primary vocal-start" data-tool-primary data-jtbd-action onClick={start}>
+          <button type="button" className="btn btn-primary vocal-start" data-tool-primary data-jtbd-action onClick={() => void start()}>
             {fill(ui.removeVocalsNow, { count: files.length })}
           </button>
           <p className="vocal-note">{ui.freeNow}</p>
@@ -470,7 +522,7 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
       )}
       {phase === "idle" && files.length === 0 && (
         <div className="vocal-actions">
-          <button type="button" className="btn btn-primary vocal-start" data-tool-primary data-jtbd-action aria-disabled="true" onClick={() => inputRef.current?.click()}>
+          <button type="button" className="btn btn-primary vocal-start" data-tool-primary data-jtbd-action aria-disabled="true" onClick={handleNotReadyClick}>
             {ui.addSongFirst}
           </button>
           <p className="vocal-note">{ui.freeNow}</p>

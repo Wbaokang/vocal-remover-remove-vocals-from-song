@@ -121,6 +121,17 @@ export class DemucsSeparator {
   private session: import("onnxruntime-web").InferenceSession | null = null;
   private ort: OrtModule | null = null;
   private usingWebGpu = false;
+  /** onnxruntime-web refuses concurrent run() calls on one session; queue them. */
+  private runQueue: Promise<unknown> = Promise.resolve();
+
+  private enqueue<T>(job: () => Promise<T>): Promise<T> {
+    const next = this.runQueue.then(job, job);
+    this.runQueue = next.then(
+      () => undefined,
+      () => undefined,
+    );
+    return next;
+  }
 
   get backend(): "webgpu" | "wasm" | null {
     if (!this.session) return null;
@@ -159,6 +170,7 @@ export class DemucsSeparator {
     isCancelled?: () => boolean,
   ): Promise<SeparationResult> {
     if (!this.session || !this.ort) throw new Error("model not loaded");
+    const session = this.session;
     const ort = this.ort;
     const totalSamples = Math.max(left.length, right.length, 1);
 
@@ -179,14 +191,14 @@ export class DemucsSeparator {
         // The pinned htdemucs_embedded.onnx declares its inputs as `input`
         // (waveform [1,2,343980]) and `x` (spectrogram [1,4,2048,336]); map by
         // name, falling back to declaration order for a re-exported graph.
-        const names = this.session.inputNames;
+        const names = session.inputNames;
         const waveName = names.includes("input") ? "input" : names[0];
         const specName = names.includes("x") ? "x" : (names.find((n) => n !== waveName) ?? names[1]);
         const feeds: Record<string, unknown> = { [waveName]: waveTensor, [specName]: specTensor };
-        const results = (await this.session.run(feeds as never)) as unknown as Record<string, TensorLike>;
+        const results = (await this.enqueue(() => session.run(feeds as never))) as unknown as Record<string, TensorLike>;
         let timeTensor: TensorLike | null = null;
         let freqTensor: TensorLike | null = null;
-        for (const name of this.session.outputNames) {
+        for (const name of session.outputNames) {
           const out = results[name];
           if (!out) continue;
           if (out.dims.length === 4 && out.dims[2] === 2) timeTensor = out;

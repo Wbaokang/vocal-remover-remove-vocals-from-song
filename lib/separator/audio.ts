@@ -80,29 +80,43 @@ export async function decodeSong(file: File): Promise<DecodedSong> {
   let channels: Float32Array[] | null = null;
   let rate = MODEL_RATE;
 
-  const Ctor: typeof AudioContext | undefined =
-    typeof AudioContext !== "undefined"
-      ? AudioContext
-      : (globalThis as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (Ctor) {
-    const ctx = new Ctor();
-    try {
-      const decoded = await ctx.decodeAudioData(bytes.buffer.slice(0));
-      rate = decoded.sampleRate;
-      channels = [];
-      for (let c = 0; c < decoded.numberOfChannels; c++) channels.push(decoded.getChannelData(c));
-    } catch {
-      channels = null;
-    } finally {
-      void ctx.close().catch(() => undefined);
+  // WAV first: the synchronous parser reads every PCM WAV the browser can,
+  // including a zero-length data chunk that decodeAudioData may reject (or
+  // never settle) in some engines — the acceptance path stays deterministic.
+  if (
+    bytes.length >= 12 &&
+    bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 // "RIFF"
+  ) {
+    const parsed = parseWav(bytes);
+    if (parsed) {
+      channels = parsed.channels;
+      rate = parsed.rate;
     }
   }
   if (!channels) {
-    const parsed = parseWav(bytes);
-    if (!parsed) throw new AudioReadError();
-    channels = parsed.channels;
-    rate = parsed.rate;
+    const Ctor: typeof AudioContext | undefined =
+      typeof AudioContext !== "undefined"
+        ? AudioContext
+        : (globalThis as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (Ctor) {
+      let ctx: AudioContext | null = null;
+      try {
+        ctx = new Ctor();
+        const decoded = await Promise.race([
+          ctx.decodeAudioData(bytes.buffer.slice(0)),
+          new Promise<never>((_, reject) => setTimeout(() => reject(new Error("decode_timeout")), 20000)),
+        ]);
+        rate = decoded.sampleRate;
+        channels = [];
+        for (let c = 0; c < decoded.numberOfChannels; c++) channels.push(decoded.getChannelData(c));
+      } catch {
+        channels = null;
+      } finally {
+        if (ctx) void ctx.close().catch(() => undefined);
+      }
+    }
   }
+  if (!channels) throw new AudioReadError();
 
   const frames = channels[0]?.length ?? 0;
   const mono = channels.length === 1;
