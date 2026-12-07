@@ -6,6 +6,7 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { CloudStemSeparator } from "./CloudStemSeparator";
 import { Faq } from "./Faq";
 import { InlineMd } from "./InlineMd";
 import { Media } from "./Media";
@@ -58,9 +59,7 @@ function splitPlanBody(body: string): { amount: string; period: string; terms: s
 function PlanCard({ item, recommended, ui }: { item: SectionItem; recommended: boolean; ui: ReturnType<typeof uiStringsFor> }) {
   const title = item.title ?? "";
   const body = item.body ?? "";
-  const comma = title.indexOf(",");
-  const name = (comma > 0 ? title.slice(0, comma) : title).trim();
-  const tag = comma > 0 ? title.slice(comma + 1).trim() : "";
+  const name = title;
   const { amount, period, terms, rest } = splitPlanBody(body);
   const isFree = !amount || amount === "$0";
   const bodyText = rest
@@ -72,7 +71,6 @@ function PlanCard({ item, recommended, ui }: { item: SectionItem; recommended: b
       {recommended ? <span className="plan-flag">{ui.recommended}</span> : null}
       <h3 className="plan-name">
                       {name}
-                      {tag ? <span className="plan-tag">{`, ${tag}`}</span> : null}
                     </h3>
       {amount ? (
         <p className="plan-price">
@@ -160,7 +158,7 @@ function ComparisonSection({ section }: { section: Section }) {
   );
 }
 
-function NoteSection({ section, config }: { section: Section; config: SiteConfig }) {
+function NoteSection({ section, config, ui }: { section: Section; config: SiteConfig; ui: ReturnType<typeof uiStringsFor> }) {
   const media = config.assetPlan?.find((a) => a.route === "/pricing/");
   return (
     <section className="section" id="checkout-note">
@@ -172,6 +170,9 @@ function NoteSection({ section, config }: { section: Section; config: SiteConfig
           </p>
         </div>
         {media ? <Media asset={media} /> : null}
+      </div>
+      <div className="container">
+        <CloudStemSeparator ui={ui} />
       </div>
     </section>
   );
@@ -201,7 +202,7 @@ export function PricingPage({ route, content, config }: Props) {
             case "faq":
               return <Faq key={section.id ?? index} title={section.title} intro={section.body} items={copy.faq ?? []} id="faq" band />;
             case "checkout-note":
-              return <NoteSection key={section.id ?? index} section={section} config={config} />;
+              return <NoteSection key={section.id ?? index} section={section} config={config} ui={ui} />;
             default:
               return null;
           }

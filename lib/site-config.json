@@ -628,14 +628,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -954,5 +946,13 @@
       ]
     }
   ],
-  "footerNote": "Vocal Remover Remove Vocals From Song is an independent site run by its owner and is not affiliated with, sponsored or endorsed by any brand or service it names. Only upload audio you have the right to use."
+  "footerNote": "Vocal Remover Remove Vocals From Song is an independent site run by its owner and is not affiliated with, sponsored or endorsed by any brand or service it names. Only upload audio you have the right to use.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  }
 }
