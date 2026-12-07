@@ -17,7 +17,8 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-07 · QA keeps finding: route-1:jtbd-e2e-failed:tool-spec:vocal-remover:sample:single-song:acceptance_failed:vocal-remover:single-song: "[data-tool-output]" data-state=null — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_5d13edf2-837)
+- 2026-12-07 · QA keeps finding: real-use-run:vocal-remover: the tool showed its error state 19.2 s after the start with 2 x come-up-for-air.mp3 (5.4 MB, 224.1 s) ("Separation stopped before it finished. Press the button to try again." — why: it blocked 5 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 5×] (from run_5d13edf2-837)
 
 ## Lessons
 - 2026-12-05 · 本轮 Cloudflare 渲染浏览器池连续六轮全部占用（site_browser_busy），首页首屏草稿从未能绘制；草稿已完成并通过自检，存在 render_draft 编辑目标中。 — why: 下次设计/构建运行可直接以空 edits 重发 render_draft（pages:/，states: ready, working, result, result-playing）出图，无需重写草稿；若池仍占用属平台侧问题，勿改草稿。 (from run_f39b746a-6e5-design)

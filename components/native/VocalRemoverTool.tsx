@@ -264,6 +264,11 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
     // MAX_PARALLEL_SESSIONS songs separate at once and the rest queue.
     const separatorPool: DemucsSeparator[] = [];
     const busySeparators = new Set<DemucsSeparator>();
+    // Slots are claimed synchronously before any await: an in-flight
+    // create (model bytes fetch + WASM session build) holds one of the
+    // MAX_PARALLEL_SESSIONS claims too, so two songs started together can
+    // never build two model sessions concurrently.
+    let creatingSeparators = 0;
     let modelBytes: Promise<Uint8Array> | null = null;
     const ensureModelBytes = () => {
       if (!modelBytes) {
@@ -278,31 +283,36 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
       return modelBytes;
     };
     const acquireSeparator = async (): Promise<DemucsSeparator> => {
-      const idle = separatorPool.find((s) => !busySeparators.has(s));
-      if (idle) {
-        busySeparators.add(idle);
-        return idle;
-      }
-      if (separatorPool.length < MAX_PARALLEL_SESSIONS) {
-        const bytes = await ensureModelBytes();
-        if (cancelRef.current) throw new SeparationCancelled();
-        const created = new DemucsSeparator();
-        await created.load(bytes, {
-          webgpu: typeof navigator !== "undefined" && "gpu" in navigator,
-          threads: Math.max(1, (navigator.hardwareConcurrency || 4) - 1),
-        });
-        separatorPool.push(created);
-        busySeparators.add(created);
-        return created;
-      }
+      // Capacity and claims are decided synchronously; only the actual
+      // creation awaits, so concurrent acquires can never oversubscribe.
       for (;;) {
+        const idle = separatorPool.find((s) => !busySeparators.has(s));
+        if (idle) {
+          busySeparators.add(idle);
+          return idle;
+        }
+        if (separatorPool.length + creatingSeparators < MAX_PARALLEL_SESSIONS) {
+          creatingSeparators += 1;
+          try {
+            const bytes = await ensureModelBytes();
+            if (cancelRef.current) throw new SeparationCancelled();
+            const created = new DemucsSeparator();
+            await created.load(bytes, {
+              webgpu: typeof navigator !== "undefined" && "gpu" in navigator,
+              threads: Math.max(1, (navigator.hardwareConcurrency || 4) - 1),
+            });
+            separatorPool.push(created);
+            busySeparators.add(created);
+            return created;
+          } finally {
+            // Released on success, on SeparationCancelled and on load
+            // failure alike: a dead create frees the claim so a queued
+            // song can retry or surface model_load_failed.
+            creatingSeparators -= 1;
+          }
+        }
         await new Promise((resolve) => setTimeout(resolve, 250));
         if (cancelRef.current) throw new SeparationCancelled();
-        const freed = separatorPool.find((s) => !busySeparators.has(s));
-        if (freed) {
-          busySeparators.add(freed);
-          return freed;
-        }
       }
     };
 
