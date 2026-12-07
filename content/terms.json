@@ -1,0 +1,40 @@
+{
+  "title": "Terms of Service — Vocal Remover Remove Vocals From Song",
+  "description": "The rules for using this vocal remover: your rights in the audio you upload, acceptable use, the service as provided, and copyright contacts.",
+  "h1": "Terms of Service",
+  "heroText": "The rules for using this site, in plain language.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Only upload audio you have the right to use: your own recordings, licensed tracks or material you may legally adapt. Use the service for personal, lawful purposes, and you must be 13 or older."
+    },
+    {
+      "id": "independence",
+      "title": "An independent site",
+      "body": "Vocal Remover Remove Vocals From Song is an independent site run by its owner and is not affiliated with, sponsored or endorsed by any brand or service it names."
+    },
+    {
+      "id": "as-is",
+      "title": "The service as provided",
+      "body": "The service is provided as is, without warranties of any kind, and results vary with the source material. To the extent the law allows, liability is limited to the amount you paid in the past twelve months."
+    },
+    {
+      "id": "termination",
+      "title": "Termination",
+      "body": "We may suspend accounts that abuse the service, including uploading content they have no rights to. You can stop using the site and cancel a paid plan at any time."
+    },
+    {
+      "id": "copyright-contact",
+      "title": "Copyright and contact",
+      "body": "Copyright concerns and takedown requests: write through the [contact form](/contact/) naming the work and the page. Refunds are covered by the [refund policy](/refund/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service — Vocal Remover Remove Vocals From Song",
+    "url": "https://site.example/terms/"
+  }
+}

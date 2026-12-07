@@ -1,0 +1,958 @@
+{
+  "title": "Vocal Remover Remove Vocals From Song — Free Online, No Sign-up",
+  "description": "Remove vocals from any song free in your browser. No sign-up, no install — get karaoke and acapella stems now, or go Pro for 6 stems, lossless WAV and batch.",
+  "brandName": "Vocal Remover Remove Vocals From Song",
+  "domain": "vocal-remover-remove-vocals-from-song.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Vocal Remover — Remove Vocals From Any Song Free",
+      "description": "Remove vocals from a song free, right in your browser, no sign-up. Get a karaoke version and an acapella in one pass, with downloads included.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "eaeb69c3178dc7b73a9b3c2c69e8e582f9c29d0da1bfa57411c8ee5f26f3fe1f",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:90db0d70a9533107afa4196f15278f1f3a7be32e076a68c2458038aa636afc6e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Vocal Remover Pricing — Free, Pro and Studio",
+      "description": "Start free in your browser. Pro is $4.99 your first month, then $9.99/mo: cloud separation in about a minute, up to 6 stems, lossless WAV, batch.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "2407f67bbfbe6440fdd0cb1e6006980ea1478cb4a4c3f4355f943af881bb66df",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:10f0522364f6f7018c78376ef83a16b57db3c1554835cf0f5b7df923eed82c83",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact — Vocal Remover Remove Vocals From Song",
+      "description": "Reach the maker of this vocal remover: what to include about a wrong result, a feature request, a billing question or a privacy request.",
+      "index": true,
+      "canonical": "/contact/",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:753253e514b1fb6d37940a3465374ec0a148d2ffc5aa7d5a617aaa43ddb31705",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Vocal Remover Remove Vocals From Song",
+      "description": "What Vocal Remover Remove Vocals From Song collects (very little), who processes it, how long it is kept, and how to ask for deletion.",
+      "index": true,
+      "canonical": "/privacy/",
+      "routeArchetype": "legal",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:2f6da59874f01085c97400c4b7a0a40424bb2c648ade44ea8738f7c088b00427",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service — Vocal Remover Remove Vocals From Song",
+      "description": "The rules for using this vocal remover: your rights in the audio you upload, acceptable use, the service as provided, and copyright contacts.",
+      "index": true,
+      "canonical": "/terms/",
+      "routeArchetype": "legal",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:5ccbaa7b94bb9f09d1b05ee20865f6f4a1e5058b9cb0f14a4600ffbb65092956",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy — Vocal Remover Remove Vocals From Song",
+      "description": "How cancelling works, what happens to your plan and credits, and how billing errors are refunded.",
+      "index": true,
+      "canonical": "/refund/",
+      "routeArchetype": "legal",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3028914077ab01596320023a7d79a04e1bec4303b5b5b22f8da5505e707673f7",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-05"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#f4f7f6",
+    "surface": "#ffffff",
+    "text": "#122220",
+    "accent": "#0e6b66",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "Tool-first colour-field home; conventional scannable pricing",
+    "navigationModel": "Slim header: mark+wordmark left, Home / Pricing / Contact gr",
+    "heroComposition": "Deep teal field to the fold: left column headline, one lede",
+    "radiusFamily": "One radius family: 12-14px on cards, drop zones and buttons;",
+    "buttonGeometry": "Rectangular with 12px radius, min-height 48px (52px on phone",
+    "surfaceTreatment": "White cards one tone step above the cool off-white ground; t",
+    "backgroundTexture": "None: flat colour field; the two-lane waveform motif appears",
+    "dataDisplay": "Comparison data in one real table (labelled rows scroll on p",
+    "iconLanguage": "No icon set: the two-lane fork mark and plain text labels ca",
+    "sectionSequence": [
+      "tool-first-hero-band",
+      "how-it-works-steps-with-photo",
+      "formats-and-limits-cards-with-photo",
+      "free-vs-paid-prose-with-photo",
+      "faq",
+      "closing-action-back-to-the-tool",
+      "footer"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "Progress bar fills with the running stage named in words whi",
+      "Result lanes rise 12px and fade in when their data-state arr",
+      "Primary button deepens on press with a 1px settle"
+    ],
+    "typeScale": 1.333,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#f4f7f6",
+      "surface": "#ffffff",
+      "text": "#122220",
+      "accent": "#0e6b66",
+      "secondary": "#e0a32e",
+      "gradient": {
+        "angle": 150,
+        "from": "#d8e6e5",
+        "to": "#afcdcb"
+      },
+      "font": "'Inter', system-ui, sans-serif",
+      "headingFont": "'Sora', system-ui, sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "Left-aligned on the teal field, white text, at most two line",
+      "tool": "One bounded white card; drop zone with visible dashed edge a"
+    },
+    "aestheticDirection": "one song, two lanes",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.2
+      },
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "One song in, two stems out.",
+      "lede": "Free in your browser, no sign-up: upload a song and download the karaoke version and the acapella."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "emphasis": "lead",
+          "capability": "vocal-remover"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "variant": "hero-band",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "hero-strip",
+                    "source": "tool",
+                    "collapse": "hide"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "tool",
+                    "source": "tool",
+                    "capability": "vocal-remover"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "steps",
+                "source": "how-it-works",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "source": "how-it-works",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "cards",
+                "source": "formats-and-limits",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "source": "formats-and-limits",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "free-vs-paid",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "source": "free-vs-paid",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "closing-back-to-tool",
+            "source": "try-it"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "plan-cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "checkout-note",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "source": "checkout-note",
+                "span": 5,
+                "collapse": "hide"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "vocal-remover",
+      "title": "Remove vocals from a song",
+      "jtbd": "Separate an uploaded song into two stems in the visitor's browser — a karaoke version (no vocals) and an acapella (vocals only) — with in-page playback and download, no sign-up, for songs up to 10 minutes and 100 MB.",
+      "inputs": [
+        {
+          "id": "songs",
+          "kind": "file",
+          "label": "Add a song",
+          "required": true,
+          "multiple": true,
+          "typical": {
+            "kind": "song",
+            "profile": "a complete 3-5 min MP3 or WAV with vocals, 4-10 MB"
+          }
+        }
+      ],
+      "output": {
+        "label": "Karaoke version and acapella",
+        "description": "Inside the tool card, one colour-coded waveform lane per stem (teal karaoke, amber acapella), each with a Play/Pause toggle and a Download button ('Download karaoke' / 'Download acapella', WAV); a bat"
+      },
+      "acceptance": [
+        {
+          "id": "single-song",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "Karaoke"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "Acapella"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "download",
+              "target": "Download karaoke",
+              "minBytes": 1000,
+              "type": "wav",
+              "minSeconds": 1
+            }
+          ],
+          "files": {
+            "songs": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          },
+          "steps": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "id": "batch-two-songs",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-song-result]",
+              "min": 2,
+              "max": 2
+            }
+          ],
+          "files": {
+            "songs": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          },
+          "steps": [
+            "s1",
+            "s2",
+            "s4"
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Separation runs entirely in the visitor's browser with an open-source ONNX source-separation model loaded by the page (onnxruntime-web, ev_030/ev_031; same model family as Demucs/Spleeter, ev_014/ev_0"
+    },
+    {
+      "id": "cloud-stem-separator",
+      "title": "Cloud stem separation (paid lane)",
+      "jtbd": "On the paid cloud lane, separate an uploaded song into up to 6 stems (vocals, drums, bass, guitar, piano and more) delivered as lossless WAV with batch processing, for songs up to 20 minutes and 500 MB.",
+      "inputs": [
+        {
+          "id": "songs",
+          "kind": "file",
+          "label": "Add songs",
+          "required": true,
+          "multiple": true,
+          "typical": {
+            "kind": "song",
+            "profile": "a complete 3-5 min MP3 or WAV with vocals, 4-10 MB"
+          }
+        }
+      ],
+      "output": {
+        "label": "Up to 6 stems as lossless WAV",
+        "description": "One result row per uploaded song with a player lane per stem (vocals, drums, bass, guitar, piano and more) and lossless WAV downloads; batch uploads process every selected song."
+      },
+      "acceptance": [
+        {
+          "id": "cloud-single",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "Vocals"
+            }
+          ],
+          "files": {
+            "songs": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "Paid cloud separations send the song file to the site's own backend, which processes it with its cloud separation provider (Replicate, as the privacy policy states); until the owner's key is configure"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Separate an uploaded song into two stems in the visitor's browser — a karaoke version (no vocals) and an acapella (vocals only) — with in-page playback and download, no sign-up, for songs up to 10 minutes and 100 MB.",
+      "On the paid cloud lane, separate an uploaded song into up to 6 stems (vocals, drums, bass, guitar, piano and more) delivered as lossless WAV with batch processing, for songs up to 20 minutes and 500 MB."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "4981ec6fb1154de3f94780d035c9b80d398e505b05d27b18db13ee242e98c92a",
+  "assetPlan": [
+    {
+      "path": "/images/hero-singer.png",
+      "subject": "A singer at a studio microphone wearing headphones, mid-take",
+      "purpose": "",
+      "alt": "A singer wearing headphones, singing into a studio microphone",
+      "source": "https://images.pexels.com/photos/7087168/pexels-photo-7087168.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-woman-in-front-of-the-microphone-7087168/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A short, wide duotone-treated strip beneath the lede on the teal field, tinted toward the deep teal so it reads as part of the colour field, never competing wit",
+      "shape": "wide rounded strip, about 5:2"
+    },
+    {
+      "path": "/images/studio-listen.jpg",
+      "subject": "Headphones resting on a mixing desk beside a laptop",
+      "purpose": "",
+      "alt": "Headphones on a mixing desk next to a laptop",
+      "source": "https://images.pexels.com/photos/159376/turntable-top-view-audio-equipment-159376.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/macbook-pro-beside-black-headphones-on-gray-table-159376/",
+      "license": "pexels-license",
+      "attribution": "Pixabay via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A quiet rectangular figure floated beside the three steps, natural colour, no frame or caption chrome beyond a thin credit line."
+    },
+    {
+      "path": "/images/home-producer.png",
+      "subject": "A person producing music on a laptop with headphones, home studio",
+      "purpose": "",
+      "alt": "A person making music on a laptop while wearing headphones",
+      "source": "https://images.pexels.com/photos/3910129/pexels-photo-3910129.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/photo-of-man-using-laptop-3910129/",
+      "license": "pexels-license",
+      "attribution": "Brett Sayles via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "free-vs-paid",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Rectangular figure beside the free-vs-paid prose, natural colour, sharing the section's top line with the text block."
+    },
+    {
+      "path": "/images/phone-audio.jpg",
+      "subject": "A hand holding a smartphone with a music app open",
+      "purpose": "",
+      "alt": "A hand holding a smartphone showing a music app",
+      "source": "https://images.pexels.com/photos/35176/pexels-photo.jpg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/silver-lg-android-smartphone-turned-on-35176/",
+      "license": "pexels-license",
+      "attribution": "freestocks.org via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "formats-and-limits",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Small rectangular figure beside the format cards, natural colour, aligned to the cards' top edge."
+    },
+    {
+      "path": "/images/pricing-studio.jpg",
+      "subject": "A music producer at a laptop in a small studio, seen from the side",
+      "purpose": "",
+      "alt": "A music producer working at a laptop in a studio",
+      "source": "https://images.pexels.com/photos/3910129/pexels-photo-3910129.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/photo-of-man-using-laptop-3910129/",
+      "license": "pexels-license",
+      "attribution": "Brett Sayles via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/pricing/",
+      "sectionId": "checkout-note",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Modest rectangular figure beside the short checkout trust line, natural colour, subordinate to the plan cards above."
+    },
+    {
+      "path": "/images/entities/price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cloud-songs.svg",
+      "subject": "Cloud songs per month",
+      "purpose": "",
+      "alt": "Cloud songs per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cloud-songs",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/stems.svg",
+      "subject": "Stems per song",
+      "purpose": "",
+      "alt": "Stems per song",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "stems",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/max-length.svg",
+      "subject": "Max song length",
+      "purpose": "",
+      "alt": "Max song length",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "max-length",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/max-size.svg",
+      "subject": "Max upload size",
+      "purpose": "",
+      "alt": "Max upload size",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "max-size",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/export.svg",
+      "subject": "Export",
+      "purpose": "",
+      "alt": "Export",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "export",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/queue.svg",
+      "subject": "Queue",
+      "purpose": "",
+      "alt": "Queue",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "queue",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/batch.svg",
+      "subject": "Batch processing",
+      "purpose": "",
+      "alt": "Batch processing",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "batch",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/credits.svg",
+      "subject": "Credits",
+      "purpose": "",
+      "alt": "Credits",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "credits",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#F4F7F6;--surface:#FFFFFF;--text:#122220;--accent:#0E6B66;--accent-deep:#0B4F4B;--secondary:#E0A32E;--muted:#5A6B68;--line:#D8E0DE;--radius:14px;--font-head:'Sora',system-ui,sans-serif;--font-body:'Inter',system-ui,sans-serif}\nhtml{scroll-behavior:smooth}\nbody{margin:0;background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6}\nh1,h2,h3{font-family:var(--font-head);font-weight:700;line-height:1.12;letter-spacing:-0.015em;text-wrap:balance;margin:0 0 .5em}\nh1{font-size:clamp(2.1rem,4.2vw,3.4rem)}\nh2{font-size:clamp(1.5rem,2.6vw,2.1rem)}\np,li,figcaption{text-wrap:pretty;max-width:72ch}\na{color:var(--accent);text-underline-offset:3px}\na:hover{color:var(--accent-deep)}\n:focus-visible{outline:3px solid var(--secondary);outline-offset:2px;border-radius:4px}\n.container{max-width:1120px;margin:0 auto;padding:0 24px}\n.hero-band{background:var(--accent-deep);color:#F4F7F6;padding:56px 0 64px}\n.hero-band h1,.hero-band .lead{color:#FFFFFF}\n.hero-band .lead{font-size:1.15rem;max-width:34rem}\n.tool-card{background:var(--surface);color:var(--text);border-radius:var(--radius);padding:28px;box-shadow:0 12px 32px rgba(11,79,75,.28)}\n.dropzone{border:2px dashed var(--accent);border-radius:12px;min-height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:#F0F6F5;cursor:pointer}\n.dropzone:hover,.dropzone.dragover{background:#E3EFED;border-color:var(--accent-deep)}\n.btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:600 1rem var(--font-body);cursor:pointer;width:100%}\n.btn-primary:hover{background:var(--accent-deep)}\n.btn-primary:active{transform:translateY(1px);background:#093F3C}\n.btn-primary[aria-disabled='true']{opacity:.45;cursor:not-allowed}\n.btn-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:2px solid var(--accent);border-radius:12px;background:var(--surface);color:var(--accent);font:600 1rem var(--font-body);cursor:pointer}\n.btn-secondary:hover{background:#EAF1F0}\n.btn-secondary:active{background:#DCE9E7}\n.btn-quiet{background:none;border:0;color:var(--accent);text-decoration:underline;min-height:24px;cursor:pointer;font-size:.95rem;padding:0}\n.input,select.input,textarea.input{width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:400 1rem var(--font-body)}\n.input::placeholder{color:var(--muted)}\n.input:hover{border-color:var(--accent)}\n.input:focus{border-color:var(--accent);outline:3px solid rgba(224,163,46,.45)}\n.stem-lane{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}\n.stem-lane .wave{flex:1;height:44px}\n.stem-karaoke .wave{color:var(--accent)}\n.stem-acapella .wave{color:var(--secondary)}\n.chip{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.85rem;font-weight:600}\n.chip-karaoke{background:#E3EFED;color:var(--accent-deep)}\n.chip-acapella{background:#FAF0DA;color:#7A5A12}\n.plan-card{background:var(--surface);border-radius:var(--radius);padding:28px;border-top:6px solid var(--line)}\n.plan-card.recommended{border-top-color:var(--accent)}\n.price-big{font:700 2.6rem var(--font-head);letter-spacing:-0.02em}\ntable.compare{width:100%;border-collapse:collapse;background:var(--surface);border-radius:12px;overflow:hidden}\ntable.compare th,table.compare td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}\ntable.compare th{background:#EAF1F0;font-family:var(--font-head)}\n.faq-item{border-top:1px solid var(--line);padding:18px 0}\n@media (max-width:900px){.hero-band{padding:32px 0 40px}.tool-card{padding:20px}.btn-primary,.btn-secondary{min-height:52px}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "vocal-remover",
+      "cloud-stem-separator"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/hero-singer.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Vocal Remover Remove Vocals From Song is an independent site run by its owner and is not affiliated with, sponsored or endorsed by any brand or service it names. Only upload audio you have the right to use."
+}

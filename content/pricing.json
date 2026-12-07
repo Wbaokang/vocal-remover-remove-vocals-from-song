@@ -1,0 +1,291 @@
+{
+  "title": "Vocal Remover Pricing — Free, Pro and Studio",
+  "description": "Start free in your browser. Pro is $4.99 your first month, then $9.99/mo: cloud separation in about a minute, up to 6 stems, lossless WAV, batch.",
+  "h1": "Vocal Remover pricing, starting free",
+  "heroText": "Separate songs free on your own device, or go Pro for fast cloud separation with more stems, lossless files and bigger songs. Pay monthly, save with annual billing, or buy a one-time pack for a single project.",
+  "ctas": [
+    {
+      "label": "Remove vocals free now",
+      "href": "/#tool",
+      "primary": true
+    },
+    {
+      "label": "Compare the plans",
+      "href": "/pricing/#plans",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Pick the plan that matches how often you separate songs.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. The whole job in your browser: karaoke and acapella with downloads, as many songs as you like. [Start free](/)."
+        },
+        {
+          "title": "Pro, for weekly separating",
+          "body": "$4.99 for your first month (new customers only, one per customer), then $9.99/mo, or $8.25/mo billed $99 yearly (save 17%). Recommended."
+        },
+        {
+          "title": "Studio, for heavy weeks",
+          "body": "$18.99/mo, or $15.75/mo billed $189 yearly (save 17%). Three times the monthly cloud songs, ahead of the queue."
+        },
+        {
+          "title": "10-Song Pack, for one project",
+          "body": "$4.99 once. Ten cloud songs on the same cloud service Pro uses; the credits never expire."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare plans",
+      "body": "What each plan includes, side by side.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Feature",
+          "Free",
+          "Pro",
+          "Studio",
+          "10-Song Pack"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$4.99 first month, then $9.99/mo",
+              "$18.99/mo",
+              "$4.99 once"
+            ],
+            "status": "working",
+            "recordKey": "price",
+            "observedAt": "2026-12-05T09:31:58.522Z"
+          },
+          {
+            "cells": [
+              "Cloud songs per month",
+              "Runs on your device",
+              "100",
+              "300",
+              "10 total"
+            ],
+            "status": "working",
+            "recordKey": "cloud-songs",
+            "observedAt": "2026-12-05T09:31:58.522Z"
+          },
+          {
+            "cells": [
+              "Stems per song",
+              "2",
+              "Up to 6",
+              "Up to 6",
+              "Up to 6"
+            ],
+            "status": "working",
+            "recordKey": "stems",
+            "observedAt": "2026-12-05T09:31:58.522Z"
+          },
+          {
+            "cells": [
+              "Max song length",
+              "10 minutes",
+              "20 minutes",
+              "20 minutes",
+              "20 minutes"
+            ],
+            "status": "working",
+            "recordKey": "max-length",
+            "observedAt": "2026-12-05T09:31:58.522Z"
+          },
+          {
+            "cells": [
+              "Max upload size",
+              "100 MB",
+              "500 MB",
+              "500 MB",
+              "500 MB"
+            ],
+            "status": "working",
+            "recordKey": "max-size",
+            "observedAt": "2026-12-05T09:31:58.522Z"
+          },
+          {
+            "cells": [
+              "Export",
+              "Standard downloads",
+              "Lossless WAV",
+              "Lossless WAV",
+              "Lossless WAV"
+            ],
+            "status": "working",
+            "recordKey": "export",
+            "observedAt": "2026-12-05T09:31:58.522Z"
+          },
+          {
+            "cells": [
+              "Queue",
+              "On your device",
+              "Standard cloud queue",
+              "Priority queue",
+              "Standard cloud queue"
+            ],
+            "status": "working",
+            "recordKey": "queue",
+            "observedAt": "2026-12-05T09:31:58.522Z"
+          },
+          {
+            "cells": [
+              "Batch processing",
+              "None",
+              "Yes",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "batch",
+            "observedAt": "2026-12-05T09:31:58.522Z"
+          },
+          {
+            "cells": [
+              "Credits",
+              "No monthly cap",
+              "Reset monthly",
+              "Reset monthly",
+              "Never expire"
+            ],
+            "status": "working",
+            "recordKey": "credits",
+            "observedAt": "2026-12-05T09:31:58.522Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "FAQ",
+      "body": "Billing, cancelling and refunds."
+    },
+    {
+      "id": "checkout-note",
+      "title": "Paid plans, coming soon",
+      "body": "Nothing on this page is on sale today: every separation runs free in your browser, with no account and no card. When paid cloud plans open, this page lists them first."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When am I charged?",
+      "answer": "Pro starts at $4.99 for your first month, then $9.99 on the same date each month. Annual plans bill once a year: $99 for Pro, $189 for Studio."
+    },
+    {
+      "question": "Can I cancel anytime?",
+      "answer": "Yes. Cancel from your account page and you keep the paid plan until the end of the period you already paid for. After that the free in-browser tool stays open, with no monthly cap."
+    },
+    {
+      "question": "What is the refund policy?",
+      "answer": "Billing mistakes (a duplicate charge, a charge after you cancelled, or a paid cloud separation that never arrived) are refunded to the original payment method. Write through the [contact form](/contact/); the full terms are in the [refund policy](/refund/)."
+    },
+    {
+      "question": "Do I need a card for the free plan?",
+      "answer": "No. The free plan runs on your own device and never asks for payment details; you only pay if you choose one of the paid checkouts."
+    },
+    {
+      "question": "What happens when I use up my monthly songs?",
+      "answer": "Cloud separation pauses until your monthly reset, and the page tells you the date. Studio gives 300 cloud songs a month, and the free in-browser tool keeps working the whole time."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Vocal Remover Remove Vocals From Song — paid plans",
+        "description": "Paid cloud plans for the vocal remover: faster separation, up to 6 stems, lossless WAV and batch processing.",
+        "brand": {
+          "@type": "Organization",
+          "name": "Vocal Remover Remove Vocals From Song"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro (monthly)",
+            "price": "9.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro (annual)",
+            "price": "99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio (monthly)",
+            "price": "18.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio (annual)",
+            "price": "189",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "10-Song Pack",
+            "price": "4.99",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When am I charged?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pro starts at $4.99 for your first month, then $9.99 on the same date each month. Annual plans bill once a year: $99 for Pro, $189 for Studio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel anytime?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Cancel from your account page and you keep the paid plan until the end of the period you already paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the refund policy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Billing mistakes (a duplicate charge, a charge after you cancelled, or a paid cloud separation that never arrived) are refunded to the original payment method."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a card for the free plan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The free plan runs on your own device and never asks for payment details."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when I use up my monthly songs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cloud separation pauses until your monthly reset. Studio gives 300 cloud songs a month, and the free in-browser tool keeps working."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

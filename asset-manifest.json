@@ -1,0 +1,20 @@
+{
+  "available": [
+    "/images/hero-singer.png",
+    "/images/home-producer.png",
+    "/images/phone-audio.jpg",
+    "/images/pricing-studio.jpg",
+    "/images/studio-listen.jpg",
+    "/images/vision-manifest.json",
+    "/images/entities/price.svg",
+    "/images/entities/cloud-songs.svg",
+    "/images/entities/stems.svg",
+    "/images/entities/max-length.svg",
+    "/images/entities/max-size.svg",
+    "/images/entities/export.svg",
+    "/images/entities/queue.svg",
+    "/images/entities/batch.svg",
+    "/images/entities/credits.svg"
+  ],
+  "missing": []
+}

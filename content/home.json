@@ -1,0 +1,174 @@
+{
+  "title": "Vocal Remover — Remove Vocals From Any Song Free",
+  "description": "Remove vocals from a song free, right in your browser, no sign-up. Get a karaoke version and an acapella in one pass, with downloads included.",
+  "h1": "Vocal Remover: Remove Vocals From Song Free",
+  "heroText": "Upload any song and remove the vocals in minutes: free, with no sign-up. Both stems are yours to play and download.",
+  "ctas": [
+    {
+      "label": "Remove vocals from a song",
+      "href": "/#tool",
+      "primary": true
+    },
+    {
+      "label": "See Pro plans",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "Remove vocals now",
+      "href": "/#tool",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The vocal remover",
+      "body": "Upload a song and get two stems back in one pass. Only upload audio you have the right to use.",
+      "items": [
+        {
+          "title": "Karaoke version",
+          "body": "The instrumental with the lead vocal removed: a backing track ready to sing or perform over."
+        },
+        {
+          "title": "Acapella",
+          "body": "The vocal line on its own, for practice, remixing or study."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Separation runs entirely in your browser with an open-source model, the same family of source separation as [this open-source project](https://github.com/facebookresearch/demucs) and [this separation library](https://github.com/deezer/spleeter), so your song never leaves your device, as the [privacy policy](/privacy/) explains. Speed and results vary with the device: a recent laptop finishes faster than an older phone.",
+      "steps": [
+        {
+          "title": "Upload a song",
+          "body": "Pick a song file from your device; the tool reads it locally and gets to work."
+        },
+        {
+          "title": "The model splits the stems",
+          "body": "Separation takes a few minutes on a typical song. The page shows progress and stays usable while it works."
+        },
+        {
+          "title": "Listen and download",
+          "body": "Listen to both before you decide: a quiet verse shows the separation better than a loud chorus."
+        }
+      ]
+    },
+    {
+      "id": "formats-and-limits",
+      "title": "Formats and limits",
+      "body": "The free in-browser tool handles songs up to 10 minutes and 100 MB, which covers almost any single track.",
+      "items": [
+        {
+          "title": "Audio formats",
+          "body": "The common audio formats songs come in are accepted; if a file cannot be read, the tool tells you before you wait."
+        },
+        {
+          "title": "Longer recordings",
+          "body": "Longer or heavier files fit the paid cloud option described below."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "Free and Pro",
+      "body": "Free separation costs nothing and there is no monthly cap: the only wait is your own device. Pro adds a stronger cloud stem-separation model that returns a song in about a minute, splits up to 6 stems (vocals, drums, bass, guitar, piano and more), exports lossless WAV and processes several songs in a batch, for songs up to 20 minutes and 500 MB; [see Pro plans](/pricing/)."
+    },
+    {
+      "id": "faq",
+      "title": "FAQ",
+      "body": "Quick answers about using the tool."
+    },
+    {
+      "id": "try-it",
+      "title": "Ready to remove the vocals?",
+      "body": "Upload a song above and hear the karaoke version for yourself."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I remove vocals on my phone?",
+      "answer": "Yes: this vocal remover runs in the browser on a recent phone, with no app to install. Big files take longer on a phone than on a laptop, and the page shows progress while it works. If a very long song will not finish on a phone, try a shorter clip or a desktop browser."
+    },
+    {
+      "question": "Is it legal to remove vocals from a song?",
+      "answer": "The tool is legal to use; what matters is the song. Only upload audio you have the rights or permission to use: your own recordings, licensed tracks or material you may legally adapt. The [terms of service](/terms/) spell this out."
+    },
+    {
+      "question": "Can I isolate vocals instead of removing them?",
+      "answer": "Yes. Every free separation returns two audio stems, and the acapella is vocal isolation: the singer's line on its own. People use it to study a vocal performance, sample a phrase they have rights to, or check a harmony. The karaoke stem is the same process with the vocal removed."
+    },
+    {
+      "question": "Does the karaoke version remove every voice?",
+      "answer": "It removes the lead vocal. Loud backing harmonies or ad-libs mixed wide can leave a faint trace, depending on how the song was mixed. That is true of every separator, ours included. Try the song and judge by ear before you rely on the result."
+    },
+    {
+      "question": "What if a result sounds wrong?",
+      "answer": "Tell us: a wrong result is a bug we want to fix. Write through the [contact page](/contact/) with the kind of song you uploaded (format and length) and what you expected to hear, and we will look into it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Vocal Remover Remove Vocals From Song",
+        "url": "https://site.example/",
+        "description": "Remove vocals from a song free in your browser: a karaoke version and an acapella in one pass, no sign-up.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I remove vocals on my phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes: the tool runs in the browser on a recent phone, with no app to install. Big files take longer on a phone than on a laptop, and the page shows progress while it works."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it legal to remove vocals from a song?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool is legal to use; what matters is the song. Only upload audio you have the rights or permission to use: your own recordings, licensed tracks or material you may legally adapt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I isolate vocals instead of removing them?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every free separation returns two audio stems, and the acapella is vocal isolation: the singer's line on its own."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the karaoke version remove every voice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It removes the lead vocal. Loud backing harmonies or ad-libs mixed wide can leave a faint trace, depending on how the song was mixed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a result sounds wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write through the contact page with the kind of song you uploaded (format and length) and what you expected to hear, and we will look into it."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

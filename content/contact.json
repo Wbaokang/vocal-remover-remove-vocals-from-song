@@ -1,0 +1,53 @@
+{
+  "title": "Contact — Vocal Remover Remove Vocals From Song",
+  "description": "Reach the maker of this vocal remover: what to include about a wrong result, a feature request, a billing question or a privacy request.",
+  "h1": "Contact us",
+  "heroText": "Questions, bug reports, billing or privacy requests: write through the form on this page and we read every message.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "A few details make your message actionable the first time.",
+      "items": [
+        {
+          "title": "A wrong result",
+          "body": "The song's format and length, what you expected to hear, and what you got instead."
+        },
+        {
+          "title": "A missing feature",
+          "body": "What you were trying to do and where the tool stopped you."
+        },
+        {
+          "title": "Billing or a plan",
+          "body": "The email on the account and the charge date, never your full card number."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "The email on the account and what you want removed."
+        }
+      ]
+    },
+    {
+      "id": "cant-help",
+      "title": "What we cannot help with",
+      "body": "Two things sit outside what this site can do.",
+      "items": [
+        {
+          "title": "Songs you have no rights to",
+          "body": "We can only process audio you are allowed to use, and we cannot advise on a specific song's copyright."
+        },
+        {
+          "title": "Other services",
+          "body": "We cannot reach accounts, files or subscriptions on other tools or platforms."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact — Vocal Remover Remove Vocals From Song",
+    "url": "https://site.example/contact/"
+  }
+}

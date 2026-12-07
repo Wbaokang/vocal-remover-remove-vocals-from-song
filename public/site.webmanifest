@@ -1,0 +1,16 @@
+{
+  "name": "Vocal Remover Remove Vocals From Song",
+  "short_name": "Vocal Remover Remove Voc",
+  "description": "Remove vocals from any song free in your browser. No sign-up, no install — get karaoke and acapella stems now, or go Pro for 6 stems, lossless WAV and batch.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f4f7f6",
+  "theme_color": "#f4f7f6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

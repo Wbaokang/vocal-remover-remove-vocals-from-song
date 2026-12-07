@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-05T21:38:50.834Z",
+  "assets": {
+    "/images/hero-singer.png": {
+      "path": "/images/hero-singer.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A woman wearing over-ear headphones stands at a studio microphone with a pop filter, looking off-camera against a teal backdrop.",
+      "subjectTags": [
+        "singer",
+        "headphones",
+        "microphone",
+        "studio",
+        "woman",
+        "recording"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T21:38:50.834Z",
+      "sourceEtag": "ec51e67309f013dc3bb7df3bdb300897"
+    },
+    "/images/home-producer.png": {
+      "path": "/images/home-producer.png",
+      "width": 1880,
+      "height": 1251,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A person in a denim jacket uses a laptop showing music production software in a dim, blue-lit room, holding a guitar.",
+      "subjectTags": [
+        "music producer",
+        "laptop",
+        "daw",
+        "studio",
+        "blue light",
+        "guitar"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T21:38:50.834Z",
+      "sourceEtag": "235c42535883a629cdbd221f09b6ce68"
+    },
+    "/images/phone-audio.jpg": {
+      "path": "/images/phone-audio.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A hand holds a smartphone displaying a Deezer music app login screen with a beach photo and login and sign-up buttons.",
+      "subjectTags": [
+        "smartphone",
+        "music app",
+        "hand",
+        "mobile ui",
+        "deezer"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T21:38:50.834Z",
+      "sourceEtag": "66170d00859188b1e3a5960f1958a4f1"
+    },
+    "/images/pricing-studio.jpg": {
+      "path": "/images/pricing-studio.jpg",
+      "width": 1880,
+      "height": 1251,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Side view of a music producer in a denim jacket working at a laptop running audio production software in a blue-lit studio, with a studio monitor, headphones, and a bass guitar visible.",
+      "subjectTags": [
+        "music producer",
+        "laptop",
+        "recording studio",
+        "audio software",
+        "bass guitar",
+        "blue lighting"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T21:38:50.834Z",
+      "sourceEtag": "235c42535883a629cdbd221f09b6ce68"
+    },
+    "/images/studio-listen.jpg": {
+      "path": "/images/studio-listen.jpg",
+      "width": 1880,
+      "height": 1128,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Overhead flat lay of headphones, a turntable, studio speakers, a laptop with a DAW interface, and vinyl records on a light gray surface.",
+      "subjectTags": [
+        "headphones",
+        "turntable",
+        "laptop",
+        "vinyl",
+        "flat lay",
+        "audio gear"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-05T21:38:50.834Z",
+      "sourceEtag": "9925d8474d189222b86239593b15312a"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-05T21:38:50.834Z"
+  }
+}

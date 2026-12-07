@@ -1,0 +1,67 @@
+{
+  "title": "Privacy Policy — Vocal Remover Remove Vocals From Song",
+  "description": "What Vocal Remover Remove Vocals From Song collects (very little), who processes it, how long it is kept, and how to ask for deletion.",
+  "h1": "Privacy Policy",
+  "heroText": "The short version: on the free plan your song never leaves your device, and we collect as little as possible everywhere else.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "free-lane",
+      "title": "The free plan collects nothing",
+      "body": "Free separation runs entirely in your browser. We receive no audio, no file names and no recording of what you processed."
+    },
+    {
+      "id": "paid-and-account",
+      "title": "What the paid service processes",
+      "body": "Some data is needed to run paid plans and your account.",
+      "items": [
+        {
+          "title": "Cloud audio",
+          "body": "Paid separations send the song to our cloud processing provider, Replicate, which processes the file to return your stems."
+        },
+        {
+          "title": "Account email",
+          "body": "Your sign-in email identifies your plan and monthly allowance."
+        },
+        {
+          "title": "Payment details",
+          "body": "Payments are handled by our hosted payment provider; this site never sees your card number."
+        },
+        {
+          "title": "Contact messages",
+          "body": "What you write through the contact form, kept so we can answer and act on it."
+        },
+        {
+          "title": "Analytics",
+          "body": "Privacy-friendly, cookieless usage statistics (Cloudflare) with no personal profile."
+        }
+      ]
+    },
+    {
+      "id": "retention-deletion",
+      "title": "Retention and deletion",
+      "body": "Account and billing records are kept while your account is open. Ask for deletion any time through the [contact form](/contact/) and we confirm when it is done."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "Only essential cookies, such as your sign-in session. No advertising or tracking cookies, so there is no consent banner to dismiss."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights",
+      "body": "You can request a copy of your data or its deletion at any time, including under California privacy law, through the contact form."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy — Vocal Remover Remove Vocals From Song",
+    "url": "https://site.example/privacy/"
+  }
+}
