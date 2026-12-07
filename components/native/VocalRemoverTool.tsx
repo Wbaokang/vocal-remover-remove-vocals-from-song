@@ -621,47 +621,53 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
         </div>
       )}
 
-      {phase === "success" && results.length > 0 && (
-        <div className="vocal-results" data-tool-output data-state="success">
-          {results.map((song) => (
-            <article className="song-result" data-song-result key={song.id}>
-              <header className="song-result-head">
-                <h3 className="song-result-name">{song.name}</h3>
-                <span className="song-result-length">{fill(ui.length, { time: formatDuration(song.seconds) })}</span>
-              </header>
-              <StemPlayer label={ui.stemKaraoke} url={song.karaoke.url} peaks={song.karaoke.peaks} base={`${song.base} (karaoke)`} ui={ui} onFirstPlay={() => reportJob("play")} onDownload={() => reportJob("download")} />
-              <StemPlayer label={ui.stemAcapella} url={song.acapella.url} peaks={song.acapella.peaks} base={`${song.base} (acapella)`} ui={ui} onFirstPlay={() => reportJob("play")} onDownload={() => reportJob("download")} />
-            </article>
-          ))}
-          <div className="vocal-again">
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => {
-                reportJob("another");
-                setFiles([]);
-                setPhase("idle");
-                if (inputRef.current) inputRef.current.value = "";
-                inputRef.current?.click();
-              }}
-            >
-              {ui.anotherSong}
-            </button>
-            <button type="button" className="btn btn-quiet" onClick={startOver}>
-              {ui.startOver}
-            </button>
+      {/* The output region is rendered in every phase with the tool's current
+          state: the DOM contract exposes data-state idle|working|success|error
+          on [data-tool-output] at all times, so a driver can watch one element
+          from before the run starts until a terminal state. */}
+      <div data-tool-output data-state={phase}>
+        {phase === "success" && results.length > 0 && (
+          <div className="vocal-results">
+            {results.map((song) => (
+              <article className="song-result" data-song-result key={song.id}>
+                <header className="song-result-head">
+                  <h3 className="song-result-name">{song.name}</h3>
+                  <span className="song-result-length">{fill(ui.length, { time: formatDuration(song.seconds) })}</span>
+                </header>
+                <StemPlayer label={ui.stemKaraoke} url={song.karaoke.url} peaks={song.karaoke.peaks} base={`${song.base} (karaoke)`} ui={ui} onFirstPlay={() => reportJob("play")} onDownload={() => reportJob("download")} />
+                <StemPlayer label={ui.stemAcapella} url={song.acapella.url} peaks={song.acapella.peaks} base={`${song.base} (acapella)`} ui={ui} onFirstPlay={() => reportJob("play")} onDownload={() => reportJob("download")} />
+              </article>
+            ))}
+            <div className="vocal-again">
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => {
+                  reportJob("another");
+                  setFiles([]);
+                  setPhase("idle");
+                  if (inputRef.current) inputRef.current.value = "";
+                  inputRef.current?.click();
+                }}
+              >
+                {ui.anotherSong}
+              </button>
+              <button type="button" className="btn btn-quiet" onClick={startOver}>
+                {ui.startOver}
+              </button>
+            </div>
           </div>
-        </div>
-      )}
-      {(phase === "error" || (phase === "success" && errors.length > 0)) && errors.length > 0 && (
-        <div className="vocal-errors" data-tool-output data-state={errors.length && results.length === 0 ? "error" : "success"}>
-          {errors.map((error) => (
-            <p className="tool-error" role="alert" data-tool-blocker={error.blocker} key={error.id}>
-              {error.message}
-            </p>
-          ))}
-        </div>
-      )}
+        )}
+        {(phase === "error" || (phase === "success" && errors.length > 0)) && errors.length > 0 && (
+          <div className="vocal-errors">
+            {errors.map((error) => (
+              <p className="tool-error" role="alert" data-tool-blocker={error.blocker} key={error.id}>
+                {error.message}
+              </p>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
