@@ -145,10 +145,18 @@ export class DemucsSeparator {
     if (typeof crossOriginIsolated !== "undefined" && crossOriginIsolated) {
       ort.env.wasm.numThreads = Math.max(1, opts.threads);
     }
-    const create = (providers: string[]) =>
-      ort.InferenceSession.create(modelBytes, {
-        executionProviders: providers as never,
-      } as never);
+    const create = async (providers: string[]) => {
+      try {
+        return await ort.InferenceSession.create(modelBytes, {
+          executionProviders: providers as never,
+        } as never);
+      } catch (error) {
+        // A failed create can leave a partially-initialised session behind;
+        // free it so a rebuilt session always starts from a clean slate.
+        this.session = null;
+        throw error;
+      }
+    };
     try {
       this.session = await create(opts.webgpu ? ["webgpu"] : ["wasm"]);
       this.usingWebGpu = opts.webgpu;

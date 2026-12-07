@@ -35,10 +35,10 @@ const ACCEPT = "audio/*,.mp3,.wav,.m4a,.ogg,.oga,.flac,.opus,.aac";
 // estimate on the WASM lane; the stage line always shows the real elapsed
 // time, so the bar is a hint, never a fake reading.
 const SEGMENT_ESTIMATE_SECONDS = 150;
-// Without cross-origin isolation each WASM session runs on one core; two
-// sessions in parallel use two cores, so a batch takes the longest song's
-// time instead of the sum.
-const MAX_PARALLEL_SESSIONS = 2;
+// One session at a time: the ~172 MB WASM model heap plus the full-length
+// output Float32Arrays already press the browser's WASM arena close to its
+// limit, and a second concurrent session aborts the arena mid-run.
+const MAX_PARALLEL_SESSIONS = 1;
 
 function fill(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, key) => String(values[key] ?? slot));
@@ -61,6 +61,7 @@ function blockerReason(blocker: string): string {
   if (blocker === "file_too_large") return "too_large";
   if (blocker === "too_long") return "too_long";
   if (blocker === "decode_failed") return "unsupported_format";
+  if (blocker === "model_load_failed") return "model_load_failed";
   return "provider_error";
 }
 function baseName(name: string): string {
@@ -355,24 +356,75 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
         } else {
           songFrac[i] = 0.08;
           syncProgress();
-          const sep = await acquireSeparator();
+          let sep: DemucsSeparator;
           try {
-            if (cancelRef.current) throw new SeparationCancelled();
-            enterStage("separate");
-            separated = await sep.separate(
-              decoded.left,
-              decoded.right,
-              (done, total) => {
-                segDone[i] = done;
-                segTotal[i] = total;
-                songFrac[i] = 0.08 + 0.87 * (done / Math.max(1, total));
-                syncProgress();
-              },
-              () => cancelRef.current,
-            );
-          } finally {
-            busySeparators.delete(sep);
+            sep = await acquireSeparator();
+          } catch (error) {
+            if (error instanceof SeparationCancelled) throw error;
+            // The session itself could not be built or the model could not be
+            // fetched: this is a model-load failure, not a separation failure.
+            errorsByIndex[i] = {
+              id: newId(),
+              name: file.name,
+              message: ui.modelLoadFailed,
+              blocker: "model_load_failed",
+            };
+            return;
           }
+          let attempt = 0;
+          for (;;) {
+            try {
+              if (cancelRef.current) throw new SeparationCancelled();
+              enterStage("separate");
+              separated = await sep.separate(
+                decoded.left,
+                decoded.right,
+                (done, total) => {
+                  segDone[i] = done;
+                  segTotal[i] = total;
+                  songFrac[i] = 0.08 + 0.87 * (done / Math.max(1, total));
+                  syncProgress();
+                },
+                () => cancelRef.current,
+              );
+              break;
+            } catch (error) {
+              busySeparators.delete(sep);
+              if (error instanceof SeparationCancelled) throw error;
+              // A transient WASM abort under memory pressure kills the session
+              // but not the song: drop the dead session and rebuild one fresh
+              // from the cached model bytes, then retry this song once.
+              const at = separatorPool.indexOf(sep);
+              if (at >= 0) separatorPool.splice(at, 1);
+              await sep.dispose().catch(() => undefined);
+              if (attempt === 0) {
+                attempt = 1;
+                try {
+                  sep = await acquireSeparator();
+                } catch (retryError) {
+                  if (retryError instanceof SeparationCancelled) throw retryError;
+                  errorsByIndex[i] = {
+                    id: newId(),
+                    name: file.name,
+                    message: ui.modelLoadFailed,
+                    blocker: "model_load_failed",
+                  };
+                  return;
+                }
+                continue;
+              }
+              errorsByIndex[i] = {
+                id: newId(),
+                name: file.name,
+                message: ui.separationFailed,
+                blocker: "provider_error",
+              };
+              return;
+            }
+          }
+          // Success: hand the session back to the pool so the next song
+          // (or a retry of another) can borrow it.
+          busySeparators.delete(sep);
         }
         songFrac[i] = 0.95;
         syncProgress();
