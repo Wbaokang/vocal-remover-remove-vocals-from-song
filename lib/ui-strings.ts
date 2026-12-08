@@ -79,6 +79,7 @@ export type UiStrings = {
   contactSending: string;
   contactStored: string;
   contactFailed: string;
+  contactMissingFields: string;
 };
 
 const en: UiStrings = {
@@ -156,6 +157,7 @@ const en: UiStrings = {
   contactSending: "Sending…",
   contactStored: "Thanks — your message has been received. We reply within a few days.",
   contactFailed: "Your message could not be sent just now. Please try again in a moment.",
+  contactMissingFields: "Please fill in your email and message.",
 };
 
 const STRINGS: Record<string, UiStrings> = { en };

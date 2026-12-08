@@ -17,7 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-- 2026-12-07 · QA keeps finding: route-1:jtbd-e2e-failed:tool-spec:vocal-remover:sample:single-song:acceptance_failed:vocal-remover:single-song: "[data-tool-output]" data-state=null — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_5d13edf2-837)
+- 2026-12-08 · QA keeps finding: route-1:jtbd-e2e-failed:tool-spec:vocal-remover:sample:single-song:acceptance_failed:vocal-remover:single-song: "[data-tool-output]" data-state=null — why: it blocked 5 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 5×] (from run_cb822e9a-aa5)
 - 2026-12-07 · QA keeps finding: real-use-run:vocal-remover: the tool showed its error state 19.2 s after the start with 2 x come-up-for-air.mp3 (5.4 MB, 224.1 s) ("Separation stopped before it finished. Press the button to try again." — why: it blocked 5 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 5×] (from run_5d13edf2-837)
 
 ## Lessons

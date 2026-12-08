@@ -541,7 +541,7 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
           type="file"
           accept={ACCEPT}
           multiple
-          className="vocal-input"
+          className="vocal-input sr-only"
           data-tool-input="songs"
           aria-label={ui.chooseSongsLabel}
           onChange={(e) => {
