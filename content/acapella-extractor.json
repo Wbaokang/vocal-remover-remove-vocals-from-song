@@ -1,0 +1,86 @@
+{
+  "title": "Acapella Extractor — Isolate Vocals From Any Song Free",
+  "description": "Extract acapella from a song online. Upload a track and get a clean vocal stem plus the instrumental — free, no sign-up, in your browser.",
+  "h1": "Acapella Extractor — Isolate Vocals From Any Song",
+  "heroText": "Upload a song and this page hands you two tracks back: the clean vocal first, the instrumental right behind it. Free, no sign-up — the separation runs in your browser, on your own device. Want to know what a finished split sounds like before you commit a file? Play the built-in example: one song, already separated, vocal first.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the AI separates the voice",
+      "body": "A finished song is a tangle of voice and instruments mixed into one waveform. Source separation is the job of pulling one ingredient back out of that mix. The model has learned what a voice looks like in sound — its pitch, its breath, its harmonics — and stem separation uses that knowledge to split your upload into two stems: the vocal track, and everything that isn't the voice. What you hear on this page is the model's reading of your exact file, not a pre-baked demo."
+    },
+    {
+      "id": "preview-and-download",
+      "title": "Preview online, download both",
+      "body": "When the separation finishes, listen to each result right on the page — play the acapella, then the instrumental — and export both as files once you're happy. Export is also where the paid lane appears: if you want cloud speed or more stems than the vocal-plus-instrumental pair, the [pricing page](/pricing/) lays out the options.",
+      "items": [
+        {
+          "title": "Listen before you download",
+          "body": "Both players sit on the page, so judge the vocal on its own, then check what the instrumental kept."
+        },
+        {
+          "title": "One file per stem",
+          "body": "The acapella and the instrumental download as separate files, each ready for your next tool."
+        }
+      ]
+    },
+    {
+      "id": "two-results",
+      "title": "Two results from one upload",
+      "body": "Every upload comes back as a pair, and both are usable. The acapella leads — that's this page's whole angle, where the homepage leads with the removed-vocal version. Same free in-browser engine as the [vocal remover](/), tuned to hand you the voice first.",
+      "items": [
+        {
+          "title": "The acapella",
+          "body": "Just the voice, lifted out of the mix — the stem you came for."
+        },
+        {
+          "title": "The instrumental",
+          "body": "The song minus the vocal: a ready-made karaoke or backing track."
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "title": "Tips for a cleaner extraction",
+      "body": "Small choices on your side change what the model has to work with.",
+      "items": [
+        {
+          "title": "Start from the best source you have",
+          "body": "The higher-quality the file you upload, the cleaner both stems come out. A good original beats a re-ripped copy every time."
+        },
+        {
+          "title": "Keep the tab in front",
+          "body": "Separation runs on your device, so let the page work with the tab open rather than buried in the background."
+        },
+        {
+          "title": "Judge with headphones",
+          "body": "The preview tells you everything. If the vocal sounds clean in headphones, it's ready to download."
+        }
+      ]
+    },
+    {
+      "id": "extract-your-acapella",
+      "title": "Your song is next",
+      "body": "The tool at the top of this page is loaded and waiting. [Extract your acapella](#tool)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How clean will the extracted acapella be?",
+      "answer": "It depends on the mix. A clear lead vocal over an uncluttered backing usually separates cleanly; dense arrangements and heavy effects can leave faint traces of the instruments in the vocal stem, or of the voice in the instrumental. What you preview is exactly what the model pulled from your file — no settings to second-guess."
+    },
+    {
+      "question": "Which audio formats are supported, and are there limits?",
+      "answer": "The mainstream audio formats are accepted, so the file you already have almost certainly works. The free lane handles songs up to 10 minutes long and files up to 100 MB, and the paid plans raise both limits."
+    },
+    {
+      "question": "Do my files stay private?",
+      "answer": "Yes. Your song is processed on your own device and is never uploaded anywhere — nothing leaves this browser, and closing the tab leaves nothing behind on our side."
+    },
+    {
+      "question": "What does the paid lane add?",
+      "answer": "Speed and depth: cloud separation for when you don't want to wait, up to six stems instead of two (think drums, bass and keys), batch jobs and lossless export. Plans and current terms live on the [pricing page](/pricing/)."
+    }
+  ]
+}

@@ -176,6 +176,17 @@
       "copyContractRef": "copy:3028914077ab01596320023a7d79a04e1bec4303b5b5b22f8da5505e707673f7",
       "verdict": "not_applicable",
       "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/acapella-extractor/",
+      "contentKey": "acapella-extractor",
+      "role": "tool_variant",
+      "title": "Acapella Extractor — Isolate Vocals From Any Song Free",
+      "description": "Extract acapella from a song online. Upload a track and get a clean vocal stem plus the instrumental — free, no sign-up, in your browser.",
+      "index": true,
+      "navLabel": "Acapella Extractor",
+      "lastModified": "2026-12-08",
+      "canonical": "/acapella-extractor/"
     }
   ],
   "nav": [
@@ -186,6 +197,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Acapella Extractor",
+      "href": "/acapella-extractor/"
     }
   ],
   "navGroups": [],
@@ -947,6 +962,7 @@
     }
   ],
   "footerNote": "Vocal Remover Remove Vocals From Song is an independent site run by its owner and is not affiliated with, sponsored or endorsed by any brand or service it names. Only upload audio you have the right to use.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -955,7 +971,6 @@
       "payment_platform"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
