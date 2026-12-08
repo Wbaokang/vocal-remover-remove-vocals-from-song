@@ -954,5 +954,12 @@
       "google_sign_in",
       "payment_platform"
     ]
+  },
+  "attribution": false,
+  "analyticsTags": {
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "vocalsremove.com"
+    }
   }
 }
