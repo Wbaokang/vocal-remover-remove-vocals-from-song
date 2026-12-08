@@ -217,12 +217,6 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleNotReadyClick = () => {
-    const synced = syncFromDomInput();
-    if (synced.length) void start(synced);
-    else inputRef.current?.click();
-  };
-
   const removeFile = (id: string) => setFiles((prev) => prev.filter((f) => f.id !== id));
 
   const stageLabel = (): string => {
@@ -584,7 +578,7 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
       )}
       {phase === "idle" && files.length === 0 && (
         <div className="vocal-actions">
-          <button type="button" className="btn btn-primary vocal-start" data-tool-primary data-jtbd-action aria-disabled="true" onClick={handleNotReadyClick}>
+          <button type="button" className="btn btn-primary vocal-start" data-tool-primary data-jtbd-action aria-disabled="true" disabled>
             {ui.addSongFirst}
           </button>
           <p className="vocal-note">{ui.freeNow}</p>

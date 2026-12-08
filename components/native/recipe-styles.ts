@@ -104,8 +104,8 @@ a.free-credit:hover{color:#fff}
 .btn-primary{background:var(--accent);color:#fff}
 .btn-primary:hover{background:var(--accent-deep);color:#fff}
 .btn-primary:active{transform:translateY(1px);background:#093F3C}
-.btn-primary[aria-disabled="true"]{opacity:.48;cursor:not-allowed}
-.btn-primary[aria-disabled="true"]:hover{background:var(--accent)}
+.btn-primary[aria-disabled="true"],.btn-primary:disabled{opacity:.48;cursor:not-allowed}
+.btn-primary[aria-disabled="true"]:hover,.btn-primary:disabled:hover{background:var(--accent)}
 .btn-secondary{background:var(--surface);color:var(--accent);border:2px solid var(--accent)}
 .btn-secondary:hover{background:#EAF1F0;color:var(--accent-deep);border-color:var(--accent-deep)}
 .btn-secondary:active{background:#DCE9E7}
