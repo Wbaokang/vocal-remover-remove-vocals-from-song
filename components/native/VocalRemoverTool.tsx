@@ -17,13 +17,14 @@
 //                    download link "Download karaoke" / "Download acapella"
 //   errors:          [data-tool-blocker="<machine value>"]
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { pageAttemptId, trackEvent } from "@/lib/analytics";
 import { AudioReadError, MAX_BYTES, MAX_SECONDS, decodeSong, encodeWav, peakAmplitude, waveformPeaks } from "@/lib/separator/audio";
 import { loadModelBytes } from "@/lib/separator/model";
 import { DemucsSeparator, SeparationCancelled, type SeparationResult } from "@/lib/separator/demucs";
 import type { UiStrings } from "@/lib/ui-strings";
 
-type PickedFile = { id: string; file: File };
+type PickedFile = { id: string; file: File; sizeOver?: boolean };
 type StemResult = { url: string; peaks: number[] };
 type SongResult = { id: string; name: string; base: string; seconds: number; karaoke: StemResult; acapella: StemResult };
 type SongError = { id: string; name: string; message: string; blocker: string };
@@ -73,6 +74,9 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
   const [files, setFiles] = useState<PickedFile[]>([]);
   const [results, setResults] = useState<SongResult[]>([]);
   const [errors, setErrors] = useState<SongError[]>([]);
+  // The free-plan limit answer: which song crossed which limit, shown with the
+  // Pro path when the visitor presses Remove vocals (never a dead-end error).
+  const [limitNotice, setLimitNotice] = useState<{ name: string; reason: "size" | "duration" } | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
   const [stage, setStage] = useState<Stage>(null);
   const [progress, setProgress] = useState(0);
@@ -163,24 +167,21 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
 
   const addFiles = (list: FileList | File[]) => {
     const next: PickedFile[] = [];
-    const rejected: SongError[] = [];
     // Some drivers dispatch both "input" and "change"; React's file-input
     // onChange answers both, which would adopt the same File twice. Skip any
     // file already adopted (identity), so each picked file runs exactly once.
     const known = new Set(filesRef.current.map((f) => f.file));
     for (const file of Array.from(list)) {
       if (known.has(file)) continue;
-      if (file.size > MAX_BYTES) {
-        rejected.push({ id: newId(), name: file.name, message: ui.tooLarge, blocker: "file_too_large" });
-      } else {
-        next.push({ id: newId(), file });
-      }
+      // Over-limit songs are kept: pressing Remove vocals answers them with the
+      // free-plan limit notice and the Pro path, never a dead-end error.
+      next.push({ id: newId(), file, sizeOver: file.size > MAX_BYTES });
     }
     if (next.length) {
       filesVersionRef.current += 1;
       setFiles((prev) => [...prev, ...next]);
+      setLimitNotice(null);
     }
-    if (rejected.length) setErrors((prev) => [...prev, ...rejected]);
     setPhase((prev) => (prev === "error" || prev === "success" ? "idle" : prev));
   };
 
@@ -217,7 +218,10 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const removeFile = (id: string) => setFiles((prev) => prev.filter((f) => f.id !== id));
+  const removeFile = (id: string) => {
+    setLimitNotice(null);
+    setFiles((prev) => prev.filter((f) => f.id !== id));
+  };
 
   const stageLabel = (): string => {
     switch (stage) {
@@ -237,6 +241,14 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
   const start = async (override?: PickedFile[]) => {
     const list = override && override.length ? override : files;
     if (!list.length || phase === "working") return;
+    setLimitNotice(null);
+    // The free plan's size limit, answered right where the visitor clicked,
+    // with the Pro path — never a dead-end error.
+    const sizeOver = list.find((item) => item.sizeOver || item.file.size > MAX_BYTES);
+    if (sizeOver) {
+      setLimitNotice({ name: sizeOver.file.name, reason: "size" });
+      return;
+    }
     const attempt = attemptRef.current;
     attempt.starts += 1;
     attempt.startMs = Date.now();
@@ -313,6 +325,9 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
     const count = list.length;
     const resultsByIndex: (SongResult | null)[] = Array.from({ length: count }, () => null);
     const errorsByIndex: (SongError | null)[] = Array.from({ length: count }, () => null);
+    // A song that decodes past the 10-minute free limit is the free-plan
+    // boundary, not an error: it is answered with the Pro path after the run.
+    let durationLimitHit: { name: string; reason: "size" | "duration" } | null = null;
     const songFrac: number[] = Array.from({ length: count }, () => 0);
     const segDone: number[] = Array.from({ length: count }, () => 0);
     const segTotal: number[] = Array.from({ length: count }, () => 0);
@@ -344,7 +359,7 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
         }
         longestSeconds = Math.max(longestSeconds, decoded.seconds);
         if (decoded.originalSeconds > MAX_SECONDS + 0.5) {
-          errorsByIndex[i] = { id: newId(), name: file.name, message: `${file.name} ${ui.tooLong}`, blocker: "too_long" };
+          if (!durationLimitHit) durationLimitHit = { name: file.name, reason: "duration" };
           return;
         }
         if (cancelRef.current) throw new SeparationCancelled();
@@ -457,7 +472,8 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
       const done = resultsByIndex.filter((r): r is SongResult => r !== null);
       const failed = errorsByIndex.filter((e): e is SongError => e !== null);
       setErrors(failed);
-      setPhase(done.length ? "success" : failed.length ? "error" : "success");
+      if (durationLimitHit) setLimitNotice(durationLimitHit);
+      setPhase(done.length ? "success" : failed.length ? "error" : durationLimitHit ? "idle" : "success");
       const ms = Date.now() - attempt.startMs;
       if (done.length) {
         if (!attempt.completed) {
@@ -500,6 +516,7 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
   };
 
   const startOver = () => {
+    setLimitNotice(null);
     for (const r of results) {
       URL.revokeObjectURL(r.karaoke.url);
       URL.revokeObjectURL(r.acapella.url);
@@ -571,7 +588,7 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
       {phase === "idle" && files.length > 0 && (
         <div className="vocal-actions">
           <button type="button" className="btn btn-primary vocal-start" data-tool-primary data-jtbd-action onClick={() => void start()}>
-            {fill(ui.removeVocalsNow, { count: files.length })}
+            {ui.removeVocals}
           </button>
           <p className="vocal-note">{ui.freeNow}</p>
         </div>
@@ -582,6 +599,18 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
             {ui.addSongFirst}
           </button>
           <p className="vocal-note">{ui.freeNow}</p>
+        </div>
+      )}
+
+      {limitNotice && (
+        <div className="vocal-limit" role="status">
+          <p>
+            {fill(limitNotice.reason === "size" ? ui.tooLargeNotice : ui.tooLongNotice, { name: limitNotice.name })}{" "}
+            <span className="vocal-limit-pro">{ui.limitProLine}</span>
+          </p>
+          <Link className="btn btn-primary" href="/pricing/">
+            {ui.seeProPlans}
+          </Link>
         </div>
       )}
 
@@ -639,6 +668,7 @@ export function VocalRemoverTool({ ui }: { ui: UiStrings }) {
                 onClick={() => {
                   reportJob("another");
                   setFiles([]);
+                  setLimitNotice(null);
                   setPhase("idle");
                   if (inputRef.current) inputRef.current.value = "";
                   inputRef.current?.click();
