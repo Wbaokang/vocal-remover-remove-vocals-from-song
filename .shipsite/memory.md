@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-08 · 上线流程保持现状：每次修改质检通过后自动上线，不做「先停在预览等确认再发布」。 — owner's words: "如果当前方式对token消耗影响不大就不改了" — why: Owner asked whether waiting for their confirmation before publishing would save tokens; explained publishing itself costs almost nothing since build+QA already ran regardless. Owner said if token impact is minimal, don't change it. (from dijiang:turn_818a18aa05d444d683f0)
 
 ## Never do
 _(none yet)_

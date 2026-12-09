@@ -63,6 +63,10 @@ export type UiStrings = {
   toolNotes: string;
   tooLarge: string;
   tooLong: string;
+  tooLargeNotice: string;
+  tooLongNotice: string;
+  limitProLine: string;
+  seeProPlans: string;
   decodeFailed: string;
   modelLoadFailed: string;
   separationFailed: string;
@@ -93,7 +97,7 @@ const en: UiStrings = {
   addSong: "Add a song",
   addMoreSongs: "Add more songs",
   dropzoneHint: "MP3, WAV, M4A, OGG or FLAC\nUp to 10 minutes or 100 MB",
-  chooseFile: "Choose file",
+  chooseFile: "Choose a song",
   addSongFirst: "Add a song first",
   removeSong: "Remove {name}",
   chooseSongsLabel: "Choose the songs to take the vocals from",
@@ -141,6 +145,10 @@ const en: UiStrings = {
   toolNotes: "Free, no sign-up, no monthly cap.",
   tooLarge: "This file is over 100 MB. Trim the song or export a smaller copy and try again.",
   tooLong: "is over 10 minutes. Trim it to the part you need and try again.",
+  tooLargeNotice: "{name} is over the free plan's 100 MB file limit.",
+  tooLongNotice: "{name} is over the free plan's 10-minute song limit.",
+  limitProLine: "Pro handles longer songs and bigger files — up to 20 minutes and 500 MB per song.",
+  seeProPlans: "See Pro plans",
   decodeFailed: "This file could not be read as audio. Try an MP3, WAV, M4A, OGG or FLAC copy.",
   modelLoadFailed: "The separation model could not be loaded. Check your connection and press the button to try again.",
   separationFailed: "Separation stopped before it finished. Press the button to try again.",
